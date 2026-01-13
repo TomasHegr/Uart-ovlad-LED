@@ -7,6 +7,8 @@
 #include "uart1.h"
 #include "daughterboard.h"
 
+extern uint16_t led6time;
+
 void init(void)
 {
     CLK_HSIPrescalerConfig(CLK_PRESCALER_HSIDIV1);      // taktovani MCU na 16MHz
@@ -26,7 +28,7 @@ int main(void)
     init();
 
     while (1) {
-        if (milis() - time > 333 ) {
+        if (milis() - time > led6time) {
             time = milis();
             
              REVERSE(LED6);

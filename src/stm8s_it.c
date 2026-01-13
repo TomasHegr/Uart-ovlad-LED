@@ -330,6 +330,7 @@ INTERRUPT_HANDLER(TIM1_CAP_COM_IRQHandler, 12)
   */
 }
 
+uint16_t led6time = 500;
 /**
   * @brief  UART1 RX Interrupt routine
   * @param  None
@@ -337,11 +338,19 @@ INTERRUPT_HANDLER(TIM1_CAP_COM_IRQHandler, 12)
   */
  INTERRUPT_HANDLER(UART1_RX_IRQHandler, 18)
 {
-  UART1_ReceiveData8();
-  /* In order to detect unexpected events during development,
+ char c;
+
+  c=UART1_ReceiveData8();
+  if(c>= '0'&& c<='9') {
+    led6time= 100 *( c- '0');
+  }
+    
+
+
+}
+/* In order to detect unexpected events during development,
      it is recommended to set a breakpoint on the following instruction.
   */
-}
 #endif /*STM8S105 || STM8S001 */
 
 /**
