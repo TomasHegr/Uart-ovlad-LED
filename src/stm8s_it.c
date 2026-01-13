@@ -337,6 +337,7 @@ INTERRUPT_HANDLER(TIM1_CAP_COM_IRQHandler, 12)
   */
  INTERRUPT_HANDLER(UART1_RX_IRQHandler, 18)
 {
+  UART1_ReceiveData8();
   /* In order to detect unexpected events during development,
      it is recommended to set a breakpoint on the following instruction.
   */

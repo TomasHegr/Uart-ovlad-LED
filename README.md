@@ -1,13 +1,9 @@
-Uart_ovlada_LED project
+Uart ovladá LED 
 ===========================
 
 Účel/Zadání/Funkce
 -----------------------
-
-* parní mlátička s elektronickým vstřikováním
-    * pára
-    * píst
-    * mikroprocesor
+pomocí klávesy 1234567890 ovládám rychlost blikání LED.
 
 
 Schema zapojení
@@ -18,8 +14,18 @@ Schema zapojení
 Popis funkce
 -----------------------
 
-1. ono se to
-2. samo se to
+1. LED bliká rychlostí, která je uložená v proměnné.
+2. UART1 má povoleno přerušení.
+3. ISR (Interrupt service routine - podprogram obsluhy přerušení) od UART1-RX nastavuje tuto proměnnou.
+
+
+
+
+
+Zhodnocení
+-----------------------
+
+
 
 ToDo
 -----------------------

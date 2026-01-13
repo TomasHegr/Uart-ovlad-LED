@@ -1,18 +1,19 @@
 #include <stdbool.h>
 #include <stm8s.h>
-//#include <stdio.h>
+#include <stdio.h>
 #include "main.h"
 #include "milis.h"
 //#include "delay.h"
-//#include "uart1.h"
+#include "uart1.h"
+#include "daughterboard.h"
 
 void init(void)
 {
     CLK_HSIPrescalerConfig(CLK_PRESCALER_HSIDIV1);      // taktovani MCU na 16MHz
     init_milis();
-    //init_uart1();
+    init_uart1();
 
-    GPIO_Init(LED_PORT, LED_PIN, GPIO_MODE_OUT_PP_LOW_SLOW);
+    GPIO_Init(LED6_PORT, LED6_PIN, GPIO_MODE_OUT_PP_LOW_SLOW);
 
 }
 
@@ -26,8 +27,10 @@ int main(void)
 
     while (1) {
         if (milis() - time > 333 ) {
-            REVERSE(LED); 
             time = milis();
+            
+             REVERSE(LED6);
+             printf("%ld\n",time);
          
         }
         //delay_ms(333);
