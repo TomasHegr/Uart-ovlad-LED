@@ -28,7 +28,7 @@ int main(void)
         if (milis() - time > 333 ) {
             REVERSE(LED); 
             time = milis();
-            //printf("%ld\n", time);
+         
         }
         //delay_ms(333);
     }
